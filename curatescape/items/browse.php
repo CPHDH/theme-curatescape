@@ -14,6 +14,7 @@ if ( ($tag || $tags) && !($query) ) {
 	$title = __('%1$s tagged "%2$s"', $label, $the_tag);
 	if (
 		$tags &&
+		is_current_url('/tag') &&
 		plugin_is_active('CuratescapeTagEnhancements') &&
 		($cte = get_db()->getTable('CuratescapeTagEnhancement')->findByTagName($tagsParam)) &&
 		$cte->display_title
