@@ -42,6 +42,7 @@ echo head(array('title'=>$title,'bodyid'=>'items','bodyclass'=>$bodyclass));
 
 <article class="browse stories items">	
 <div id="content" role="main">
+<?php fire_plugin_hook('public_items_browse', array('items' => $items, 'view' => $this)); ?>
 	<h2 class="query-header"><?php 
 	$title .= ( $total_results  ? ': <span class="item-number">'.$total_results.'</span>' : '');
 	echo $title; 
