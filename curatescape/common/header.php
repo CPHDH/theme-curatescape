@@ -17,7 +17,7 @@ $file = (isset($file)) ? $file : null;
 ?>
 
 <title><?php echo mh_seo_pagetitle($title,$item); ?></title>
-<meta name="description" content="<?php echo mh_seo_pagedesc($item,$tour,$file); ?>" />
+<meta name="description" content="<?php echo isset($seodesc) ? $seodesc : mh_seo_pagedesc($item,$tour,$file); ?>" />
 
 <?php if(
 	is_current_url('/search?') || 
