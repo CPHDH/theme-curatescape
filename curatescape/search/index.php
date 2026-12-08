@@ -22,7 +22,7 @@ echo head(array('maptype'=>$maptype,'title'=>$title,'bodyid'=>'search','bodyclas
 			<?php if ($total_results): ?>
 			<?php
 			$searchable_types=get_custom_search_record_types();
-			$active_types=isset($_GET['record_types']) ? $_GET['record_types'] : null;	
+			$active_types=isset($_GET['record_types']) ? (array) $_GET['record_types'] : array();
 			?>
 			<?php if($searchable_types):?> 
 				<?php
