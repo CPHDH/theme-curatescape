@@ -11,7 +11,7 @@ echo head(array('maptype'=>$maptype,'title'=>$title,'bodyid'=>'search','bodyclas
 ?>
 
 
-<div id="content">
+<div id="content" role="main">
 
 <article class="search browse">	
 	<h2 class="query-header"><?php echo $title; ?></h2>

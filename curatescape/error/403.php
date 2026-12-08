@@ -1,7 +1,7 @@
 <?php 
 echo head(array('maptype'=>'focusarea','title'=>'403','bodyid'=>'error','bodyclass'=>'error_403')); ?>
 
-<div id="content">
+<div id="content" role="main">
 	<article class="error page show">
 	<h2>403</h2>
 	

@@ -6,7 +6,7 @@ echo head(array(
 	'bodyid'=>'items',
 	'bodyclass'=>'browse tags'
 )); ?>
-<div id="content">
+<div id="content" role="main">
 <article class="browse tags">
 	<h2 class="query-header"><?php echo $pageTitle;?></h2>
 	<div id="primary" class="browse">

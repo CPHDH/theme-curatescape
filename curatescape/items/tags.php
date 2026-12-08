@@ -2,7 +2,7 @@
 $tags=get_records('Tag',array('sort_field' => 'count', 'sort_dir' => 'd','type'=>'item'),0);
 echo head(array('title'=>'Browse by Tag','bodyid'=>'items','bodyclass'=>'browse tags')); 
 ?>
-<div id="content">
+<div id="content" role="main">
 <article class="browse tags">
 	<h2 class="query-header"><?php echo __('Tags: %s', count($tags));?></h2>
 	<div id="primary" class="browse">

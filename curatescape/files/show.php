@@ -3,9 +3,9 @@
 
 	echo head(array('file'=>$file, 'maptype'=>'none','bodyid'=>'file','bodyclass'=>'show item-file','title' => $fileTitle )); 
 ?>
-<div id="content">
+<div id="content" role="main">
 
-<article class="page file show" role="main">
+<article class="page file show">
 		
 	<header id="file-header">
 		<h1 class="item-title"><?php echo $fileTitle; ?></h1>

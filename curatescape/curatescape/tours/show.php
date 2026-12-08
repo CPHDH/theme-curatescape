@@ -10,7 +10,7 @@ if( $tourTitle != '' && $tourTitle != '[Untitled]' ) {
 echo head( array( 'title' => ''.$label.' | '.$tourTitle, 'bodyid'=>'tours',
    'bodyclass' => 'show', 'tour'=>$tour ) );
 ?>
-<div id="content">
+<div id="content" role="main">
 	<article class="tour-show">
 	<h1 id="tourtitle"><?php echo metadata('tour', 'title'); ?></h1>
 	<div id="tour-content-container">

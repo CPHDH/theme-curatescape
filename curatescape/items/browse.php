@@ -41,6 +41,7 @@ echo head(array('title'=>$title,'bodyid'=>'items','bodyclass'=>$bodyclass));
 <div id="content">
 
 <article class="browse stories items">	
+<div id="content" role="main">
 	<h2 class="query-header"><?php 
 	$title .= ( $total_results  ? ': <span class="item-number">'.$total_results.'</span>' : '');
 	echo $title; 
@@ -63,7 +64,7 @@ echo head(array('title'=>$title,'bodyid'=>'items','bodyclass'=>$bodyclass));
 			</div>
 			<?php endif;?>
 
-			<div class="browse-items flex" role="main">
+			<div class="browse-items flex">
 			<?php 
 			foreach(loop('Items') as $item): 
 				$tags=tag_string(get_current_record('item') , url('items/browse'));

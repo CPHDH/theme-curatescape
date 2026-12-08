@@ -7,7 +7,7 @@ $label = function_exists('storyLabelString') ? storyLabelString('plural') : __('
 
 echo head(array('maptype'=>$maptype,'title'=>$title,'bodyid'=>'search','bodyclass'=>$bodyclass)); 
 ?>
-<div id="content">
+<div id="content" role="main">
 	<article class="search browse">	
 		<h2 class="query-header"><?php 
 		$title .= ( $total_results  ? ': <span class="item-number">'.$total_results.'</span>' : '');

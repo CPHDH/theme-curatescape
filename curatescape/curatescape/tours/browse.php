@@ -16,7 +16,7 @@ echo head( array(
 	'bodyclass' => 'browse' )
 	);
 ?>
-<div id="content">
+<div id="content" role="main">
 	<article class="browse tour">
 	<h2 class="query-header"><?php echo $queryheader;?></h2>
 		<div id="primary" class="browse">
