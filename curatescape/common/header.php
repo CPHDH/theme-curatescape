@@ -91,7 +91,7 @@ $bodyclass = isset($bodyclass) ? $bodyclass.' curatescape' : 'default curatescap
 ?>
 </head
 >
-<body id="<?php echo $bodyid;?>" class="<?php echo $bodyclass;?>">
+<?php echo body_tag(array('id' => $bodyid, 'class' => $bodyclass)); ?>
 <div id="overlay"></div>
 <?php 
 $stealthMode=(get_theme_option('stealth_mode')==1)&&(is_allowed('Items', 'edit')!==true);
