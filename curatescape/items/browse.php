@@ -1,6 +1,7 @@
 <?php 
 $tag = (isset($_GET['tag']) ? htmlspecialchars($_GET['tag']) : null); // items --> browse
-$tags = (isset($_GET['tags']) ? htmlspecialchars($_GET['tags']) : null); // tags/items --> show
+$tagsParam = Zend_Controller_Front::getInstance()->getRequest()->getParam('tags');
+$tags = ($tagsParam ? htmlspecialchars($tagsParam) : null); // tags/items --> show
 $subj = ( (isset($_GET['advanced'][0]['element_id']) && $_GET['advanced'][0]['element_id'] == 49 )  ? htmlspecialchars($_GET['advanced'][0]['terms']) : null );
 $auth= ( (isset($_GET['advanced'][0]['element_id']) && $_GET['advanced'][0]['element_id'] == 39 )  ? htmlspecialchars($_GET['advanced'][0]['terms']) : null );
 $collection = (isset($_GET['collection']) ? htmlspecialchars($_GET['collection']) : null);
@@ -11,6 +12,14 @@ $label = function_exists('storyLabelString') ? storyLabelString('plural') : __('
 if ( ($tag || $tags) && !($query) ) {
 	$the_tag=($tag ? $tag : $tags);
 	$title = __('%1$s tagged "%2$s"', $label, $the_tag);
+	if (
+		$tags &&
+		plugin_is_active('CuratescapeTagEnhancements') &&
+		($cte = get_db()->getTable('CuratescapeTagEnhancement')->findByTagName($tagsParam)) &&
+		$cte->display_title
+	) {
+		$seotitle = htmlspecialchars($cte->display_title);
+	}
 	$bodyclass .=' queryresults';
 }
 elseif ( !empty($auth) ) {
@@ -35,14 +44,13 @@ else{
 	$title = __('All %s', $label);
 	$bodyclass .=' items stories';
 }
-echo head(array('title'=>$title,'bodyid'=>'items','bodyclass'=>$bodyclass)); 
+$seotitle = isset($seotitle) ? $seotitle : $title;
+echo head(array('title'=>$seotitle,'bodyid'=>'items','bodyclass'=>$bodyclass));
 ?>
 
-<div id="content">
-
-<article class="browse stories items">	
 <div id="content" role="main">
 <?php fire_plugin_hook('public_items_browse', array('items' => $items, 'view' => $this)); ?>
+<article class="browse stories items">
 	<h2 class="query-header"><?php 
 	$title .= ( $total_results  ? ': <span class="item-number">'.$total_results.'</span>' : '');
 	echo $title; 
