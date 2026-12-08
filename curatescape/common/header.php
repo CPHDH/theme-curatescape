@@ -6,7 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 
-<?php echo auto_discovery_link_tags(); ?>
+<?php // Main feed only: core copies the browse query (tags, search, sort) into feed links.
+$get = $_GET; $_GET = array(); echo auto_discovery_link_tags(); $_GET = $get; ?>
 
 <?php
 $title = (isset($title)) ? html_entity_decode(htmlspecialchars($title)) : null;
