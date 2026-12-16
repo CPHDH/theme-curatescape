@@ -14,6 +14,18 @@ if(plugin_is_active('Curatescape')){
 		return null;
 	}
 }
+
+/*
+** plugin_is_active() only reads the database flag. While the plugin's files are
+** newer than its database version (i.e. mid-update), Omeka still reports it as
+** active but doesn't load it, so its view helpers, etc. are missing.
+*/
+function mh_curatescape_loaded()
+{
+	$plugin = Zend_Registry::get('plugin_loader')->getPlugin('Curatescape');
+	return $plugin && $plugin->isLoaded();
+}
+
 function mh_jQueryConditional($current_url=null, $whitelist=array())
 { 
 	$current_url = $current_url ? $current_url : current_url();
@@ -29,6 +41,11 @@ function mh_jQueryConditional($current_url=null, $whitelist=array())
 	if(
 		plugin_is_active('Curatescape') &&
 		get_option('curatescape_map_mirror_geolocation') == true
+	){
+		return true;
+	}
+	if(
+		!mh_curatescape_loaded()
 	){
 		return true;
 	}
@@ -1090,7 +1107,7 @@ function mh_tour_preview($tour, $html = null){
 ** Display the Tours list
 */
 function mh_display_homepage_tours($scope='random', $num=5){
-	if(!plugin_is_active('Curatescape')) return;
+	if(!mh_curatescape_loaded()) return;
 	// Get the database.
 	$db = get_db();
 	// Get the Tour table.

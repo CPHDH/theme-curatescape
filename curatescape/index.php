@@ -15,7 +15,7 @@ if ($stealthMode){
 	include_once('stealth-index.php');
 }
 else{ ?>
-	<?php if(plugin_is_active('Curatescape')){
+	<?php if(mh_curatescape_loaded()){
 		if(option('curatescape_map_mirror_geolocation')){
 			echo get_view()->CuratescapeMap()->GeolocationShortcode(null, null, null, "home-items-map");
 		}else{

@@ -1,6 +1,6 @@
 <?php
 $title = __('Map');
-$useCuratescape = plugin_is_active('Curatescape');
+$useCuratescape = mh_curatescape_loaded();
 if (!$useCuratescape) queue_css_file('geolocation-items-map');
 echo head(array('title'=>$title,'bodyid'=>'items','bodyclass'=>'map browse geolocation')); ?>
 <div id="content" role="main">

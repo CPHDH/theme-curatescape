@@ -56,7 +56,7 @@ echo head(array(
 	<section class="plugin">
 		<?php 
 		if(
-			plugin_is_active('Curatescape') &&
+			mh_curatescape_loaded() &&
 			!option('curatescape_map_mirror_geolocation')
 		) {
 			if(mh_get_geolocation_data($item)) {
