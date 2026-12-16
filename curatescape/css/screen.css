@@ -3252,3 +3252,25 @@ section.media>div+div {
 #sort-links-list li.sorting.desc a::before {
   transform: rotate(180deg)
 }
+
+.cte-content {
+  background: var(--color-large-block);
+  color: #fff;
+  padding: 2em !important;
+}
+
+.cte-content ul {
+  padding-bottom: 0 !important;
+}
+
+.cte-content ul li {
+  line-height: 1.4;
+}
+
+.cte-content a {
+  color: var(--color-tertiary);
+}
+
+.cte-content a:hover, .cte-content a:focus {
+  color: var(--color-light-grey);
+}
