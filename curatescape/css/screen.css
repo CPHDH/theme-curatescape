@@ -3274,3 +3274,29 @@ section.media>div+div {
 .cte-content a:hover, .cte-content a:focus {
   color: var(--color-light-grey);
 }
+
+#items.tags .hTagcloud ul li a.cte-tag-has-enhancement {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff !important;
+  padding: 0 0.25lh;
+  border-radius: 7px;
+  opacity: 1;
+  text-decoration: none;
+}
+
+#items.tags .hTagcloud ul li a.cte-tag-has-enhancement:hover,
+#items.tags .hTagcloud ul li a.cte-tag-has-enhancement:focus,
+#items.tags .hTagcloud ul li a.cte-tag-has-enhancement:active {
+  background: var(--color-secondary);
+}
+
+#items.tags .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement {
+  background: var(--color-secondary);
+}
+
+#items.tags .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement:hover,
+#items.tags .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement:focus,
+#items.tags .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement:active {
+  background: var(--color-primary);
+}
